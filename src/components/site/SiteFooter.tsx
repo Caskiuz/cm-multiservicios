@@ -4,15 +4,14 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Phone,
 } from "lucide-react";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import {
   contact,
   emailHref,
   navigation,
-  phoneHref,
   site,
+  whatsappDisplay,
   whatsappHref,
 } from "@/content/site";
 import { services } from "@/content/services";
@@ -20,8 +19,8 @@ import { isQuoteDeliveryConfigured } from "@/lib/quote-delivery";
 
 export function SiteFooter() {
   const quoteReady = isQuoteDeliveryConfigured();
-  const tel = phoneHref();
   const wa = whatsappHref("Hola, me gustaría pedir una cotización.");
+  const display = whatsappDisplay();
   const mail = emailHref();
   const year = new Date().getFullYear();
 
@@ -69,15 +68,7 @@ export function SiteFooter() {
               <li>
                 <a href={wa} target="_blank" rel="noreferrer">
                   <MessageCircle size={16} aria-hidden="true" />
-                  WhatsApp
-                </a>
-              </li>
-            )}
-            {tel && (
-              <li>
-                <a href={tel}>
-                  <Phone size={16} aria-hidden="true" />
-                  {contact.phone}
+                  WhatsApp{display ? ` ${display}` : ""}
                 </a>
               </li>
             )}
@@ -105,7 +96,7 @@ export function SiteFooter() {
                 </span>
               </li>
             )}
-            {!wa && !tel && !mail && (
+            {!wa && !mail && (
               <li>
                 <span>
                   {quoteReady

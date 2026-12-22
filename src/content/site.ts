@@ -35,9 +35,7 @@ export const contact = {
   hours: clean(process.env.NEXT_PUBLIC_HOURS),
 };
 
-export const hasConfiguredContact = Boolean(
-  contact.whatsapp || contact.phone || contact.email,
-);
+export const hasConfiguredContact = Boolean(contact.whatsapp || contact.email);
 
 export function whatsappHref(message?: string) {
   const number = digits(contact.whatsapp);
@@ -46,10 +44,14 @@ export function whatsappHref(message?: string) {
   return `https://wa.me/${number}${query}`;
 }
 
-export function phoneHref() {
-  const number = contact.phone;
-  if (!number) return null;
-  return `tel:${number.replace(/[^\d+]/g, "")}`;
+export function whatsappDisplay() {
+  if (contact.phone) return contact.phone;
+  if (!contact.whatsapp) return null;
+  const number = digits(contact.whatsapp);
+  if (number?.startsWith("34") && number.length === 11) {
+    return `${number.slice(2, 5)} ${number.slice(5, 7)} ${number.slice(7, 9)} ${number.slice(9, 11)}`;
+  }
+  return contact.whatsapp;
 }
 
 export function emailHref() {
@@ -100,7 +102,7 @@ export const processSteps = [
   {
     number: "01",
     title: "Cuéntanoslo",
-    text: "Escríbenos o llámanos. Nos cuentas qué necesitas y, si hace falta, vemos el espacio.",
+    text: "Escríbenos por WhatsApp. Nos cuentas qué necesitas y, si hace falta, vemos el espacio.",
   },
   {
     number: "02",

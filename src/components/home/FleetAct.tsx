@@ -75,9 +75,9 @@ export function FleetAct() {
               oficios y respondemos por el resultado.
             </p>
             <p>
-              Puedes llamarnos por un arreglo puntual o para una reforma
-              completa. La diferencia es que no tendrás que coordinar a cinco
-              personas distintas.
+              Puedes escribirnos por WhatsApp para un arreglo puntual o para
+              una reforma completa. La diferencia es que no tendrás que
+              coordinar a cinco personas distintas.
             </p>
             <Link href="/empresa" className="text-link">
               Conoce la empresa

@@ -76,24 +76,30 @@ test.describe("Home cinematográfica", () => {
     expect(canvas.height).toBeGreaterThan(300);
   });
 
-  test("el teléfono y la zona de servicio son visibles como contacto", async ({
+  test("el contacto por WhatsApp y la zona de servicio son visibles", async ({
     page,
   }) => {
     await page.goto("/");
-    const headerPhone = page.locator(".header-phone");
-    await expect(headerPhone).toBeVisible();
-    await expect(headerPhone).toHaveAttribute("href", "tel:655360118");
-    await expect(headerPhone).toContainText("655 36 01 18");
+    const headerWhatsapp = page.locator(".header-whatsapp");
+    await expect(headerWhatsapp).toBeVisible();
+    await expect(headerWhatsapp).toHaveAttribute(
+      "href",
+      "https://wa.me/34655360118",
+    );
+    await expect(headerWhatsapp).toContainText("655 36 01 18");
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+    await expect(page.locator(".footer-contact")).toContainText("WhatsApp");
     await expect(page.locator(".footer-contact")).toContainText("Soria");
 
     await page.goto("/contacto");
     await expect(
       page
         .locator(".page-hero-actions")
-        .getByRole("link", { name: /llamar al 655 36 01 18/i }),
+        .getByRole("link", { name: /whatsapp/i }),
     ).toBeVisible();
     await expect(page.locator(".contact-channels")).toContainText(
       "655 36 01 18",
     );
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   });
 });

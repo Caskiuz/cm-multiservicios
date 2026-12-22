@@ -93,7 +93,7 @@ Copia `.env.example` a `.env.local` y rellena lo que corresponda.
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Origen canónico del sitio (metadatos, sitemap, JSON-LD). En Vercel se puede dejar sin definir si usas el dominio de producción del proyecto. |
 | `NEXT_PUBLIC_WHATSAPP` | Número de WhatsApp (solo dígitos o formato internacional). Si está vacío, no se muestra el canal. |
-| `NEXT_PUBLIC_PHONE` | Teléfono visible. |
+| `NEXT_PUBLIC_PHONE` | Número visible en la interfaz y en el JSON-LD. Los enlaces de contacto usan WhatsApp. |
 | `NEXT_PUBLIC_EMAIL` | Correo público. |
 | `NEXT_PUBLIC_ADDRESS`, `NEXT_PUBLIC_SERVICE_AREA`, `NEXT_PUBLIC_HOURS` | Datos opcionales de empresa; se ocultan si están vacíos. |
 | `RESEND_API_KEY` | Clave de API de Resend para el envío real de solicitudes. |
@@ -105,14 +105,17 @@ mensaje explícito. La interfaz nunca simula un envío correcto.
 
 Mientras falten las variables de Resend, `/contacto` muestra el aviso visible y el
 envío devuelve `503`. Si además no hay ningún canal público, la metadata marca el
-sitio como `noindex`; en cuanto existe un teléfono, WhatsApp o correo público (o
-Resend configurado), el sitio puede indexarse. El despliegue actual usa el
-teléfono **655 36 01 18** y **Soria** como zona de servicio.
+sitio como `noindex`; en cuanto existe WhatsApp o correo público (o Resend
+configurado), el sitio puede indexarse. El despliegue actual usa el
+WhatsApp **655 36 01 18** (internacional `34655360118`) y **Soria** como zona de
+servicio.
 
-El teléfono se muestra como canal directo en la cabecera de escritorio, las bandas
-CTA, el bloque naranja de la home, la página de contacto, el pie y el menú móvil.
-Las furgonetas de la sección de empresa también llevan el logo y el número
-rotulados.
+El número se muestra como contacto por WhatsApp en la cabecera, las bandas CTA, el
+bloque naranja de la home, la página de contacto, el pie y el menú móvil. No hay
+enlaces `tel:` en la interfaz: `NEXT_PUBLIC_WHATSAPP` alimenta los enlaces a
+WhatsApp y `NEXT_PUBLIC_PHONE` se conserva para mostrar el número y para el
+JSON-LD. Las furgonetas de la sección de empresa también llevan el logo y el
+número rotulados.
 
 ### Flujo de cotización
 
@@ -186,7 +189,7 @@ Notas:
 - El proyecto está pensado para el plan Hobby de Vercel; si el sitio se usa con
   fines comerciales conviene revisar los términos del plan o usar Vercel Pro.
 - El formulario necesita las tres variables de Resend en Production. Sin ellas la
-  web sigue funcionando con el teléfono como canal directo, pero el envío de
+  web sigue funcionando con WhatsApp como canal directo, pero el envío de
   solicitudes queda en modo aviso.
 - Si `vercel git connect` responde «You need to add a Login Connection to your
   GitHub account», añade GitHub en

@@ -27,10 +27,12 @@ This repository is the cinematic site for CM Multiservicios.
 - Public contact channels and Resend credentials are environment variables. Never
   commit `.env.local` or real keys. With no Resend config, `/api/cotizacion`
   deliberately returns 503.
-- The public phone is 655 36 01 18 and the service area is Soria. It is
-  configured in Vercel for Production, Preview and Development, and is also the
-  default in `.env.example`. WhatsApp is intentionally not enabled until the
-  owner confirms the number also receives WhatsApp.
+- The public display number is 655 36 01 18 and the service area is Soria.
+  WhatsApp is the public direct-contact channel and uses the same number in
+  international format (`NEXT_PUBLIC_WHATSAPP=34655360118`). The site
+  intentionally has no `tel:` links; `NEXT_PUBLIC_PHONE` remains for the visible
+  number and structured data. Both are configured in Vercel for Production,
+  Preview and Development, and are the defaults in `.env.example`.
 - Scroll sequences are generated assets. Do not hand-edit files under
   `public/sequences`; rebuild them with `scripts/media/build_sequence_frames.py`
   and `scripts/media/optimize_frames.py`, then run `pnpm check:assets`. The home's

@@ -498,7 +498,7 @@ main {
   flex: none;
 }
 
-.header-phone {
+.header-whatsapp {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -511,7 +511,7 @@ main {
   transition: color 0.2s ease;
 }
 
-.header-phone:hover {
+.header-whatsapp:hover {
   color: var(--orange-ink);
 }
 
@@ -4767,13 +4767,13 @@ main {
 }
 
 @media (max-width: 1180px) {
-  .header-phone {
+  .header-whatsapp {
     display: none;
   }
 }
 
 @media (min-width: 381px) and (max-width: 700px) {
-  .header-phone {
+  .header-whatsapp {
     display: inline-flex;
     gap: 5px;
     padding: 6px 0;

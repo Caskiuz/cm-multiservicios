@@ -15,7 +15,7 @@
 - `pnpm typecheck`: correcto.
 - `pnpm check:assets`: los dos manifiestos dentro de presupuesto.
 - `pnpm build`: 17 rutas.
-- `pnpm test:e2e`: 14 pruebas superadas (portada, scroll de la escena 3D, gancho 3D, teléfono, cabecera,
+- `pnpm test:e2e`: 14 pruebas superadas (portada, scroll de la escena 3D, gancho 3D, WhatsApp, cabecera,
   menú móvil, navegación, galería/lightbox, validación del formulario, 404,
   movimiento reducido y landscape corto).
 - Auditoría axe con etiquetas WCAG 2 A/AA, 2.1 AA y 2.2 AA: 0 violaciones en las
@@ -34,9 +34,10 @@
   655 36 01 18 rotulados en el lateral; la parte inferior de la carrocería y las
   ruedas quedan libres. La imagen pública usa nombre `-livery.webp` para evitar la
   caché antigua de Next Image.
-- Contacto: el teléfono 655 36 01 18 aparece en la cabecera de escritorio, menú
-  móvil, bandas CTA, bloque naranja de la home, página de contacto, pie de página
-  y fallback del formulario. Soria aparece como zona de servicio.
+- Contacto: el número 655 36 01 18 aparece como WhatsApp en la cabecera (escritorio
+  y móvil), menú móvil, bandas CTA, bloque naranja de la home, página de contacto,
+  pie de página y fallback del formulario. Los enlaces abren `wa.me/34655360118`;
+  no quedan enlaces `tel:` en la interfaz. Soria aparece como zona de servicio.
 - Menú móvil en `<dialog>`: bloqueo de scroll, Escape, enlaces y retorno de foco.
 - Galería: filtros, lightbox, flechas de teclado y cierre.
 - Formulario: errores accesibles en cliente; sin configuración de Resend devuelve
@@ -53,9 +54,7 @@
 
 - Transporte de correo del formulario (Resend): faltan `RESEND_API_KEY`,
   `QUOTE_TO_EMAIL` y `QUOTE_FROM_EMAIL`. El formulario devuelve `503` y muestra el
-  aviso; el teléfono ya es un canal de contacto operativo y el sitio ya puede
+  aviso; WhatsApp ya es un canal de contacto operativo y el sitio ya puede
   indexarse.
-- WhatsApp: el propietario dio el número como teléfono; `NEXT_PUBLIC_WHATSAPP`
-  permanece vacío y el canal de WhatsApp no se muestra.
 - Conexión automática GitHub → Vercel: pendiente de añadir GitHub como método de
   acceso en la cuenta de Vercel. Hasta entonces los despliegues se hacen con el CLI.

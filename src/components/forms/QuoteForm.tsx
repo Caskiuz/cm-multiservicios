@@ -8,10 +8,9 @@ import {
   CircleCheck,
   LoaderCircle,
   MessageCircle,
-  Phone,
 } from "lucide-react";
 import { services } from "@/content/services";
-import { contact, phoneHref, whatsappHref } from "@/content/site";
+import { whatsappDisplay, whatsappHref } from "@/content/site";
 
 type Status = "idle" | "sending" | "success" | "error";
 type FieldErrors = Record<string, string>;
@@ -42,7 +41,7 @@ export function QuoteForm() {
   const directWhatsapp = whatsappHref(
     "Hola, me gustaría pedir una cotización para mi proyecto.",
   );
-  const directPhone = phoneHref();
+  const display = whatsappDisplay();
 
   const resetForm = () => {
     formRef.current?.reset();
@@ -358,21 +357,13 @@ export function QuoteForm() {
             <CircleAlert size={18} aria-hidden="true" />
             <div>
               <p>{submitMessage}</p>
-              {notConfigured && (directWhatsapp || directPhone) && (
+              {notConfigured && directWhatsapp && (
                 <p className="form-fallback">
                   También puedes escribirnos directamente:{" "}
-                  {directWhatsapp && (
-                    <a href={directWhatsapp} target="_blank" rel="noreferrer">
-                      <MessageCircle size={15} aria-hidden="true" />
-                      WhatsApp
-                    </a>
-                  )}
-                  {directPhone && (
-                    <a href={directPhone}>
-                      <Phone size={15} aria-hidden="true" />
-                      {contact.phone}
-                    </a>
-                  )}
+                  <a href={directWhatsapp} target="_blank" rel="noreferrer">
+                    <MessageCircle size={15} aria-hidden="true" />
+                    WhatsApp{display ? ` ${display}` : ""}
+                  </a>
                 </p>
               )}
             </div>

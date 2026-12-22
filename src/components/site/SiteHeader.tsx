@@ -3,10 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import clsx from "clsx";
 import { BrandLogo } from "@/components/site/BrandLogo";
-import { contact, navigation, phoneHref, site, whatsappHref } from "@/content/site";
+import {
+  navigation,
+  site,
+  whatsappDisplay,
+  whatsappHref,
+} from "@/content/site";
 import { services } from "@/content/services";
 import { setPageScrollLocked } from "@/lib/scroll";
 
@@ -76,8 +81,8 @@ export function SiteHeader() {
 
   const closeMenu = () => setMenuOpen(false);
   const menuId = "site-mobile-menu";
-  const directPhone = phoneHref();
   const directWhatsapp = whatsappHref();
+  const directWhatsappDisplay = whatsappDisplay();
 
   return (
     <header
@@ -106,14 +111,21 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          {directPhone && (
+          {directWhatsapp && (
             <a
-              href={directPhone}
-              className="header-phone"
-              aria-label={`Llamar al ${contact.phone}`}
+              href={directWhatsapp}
+              className="header-whatsapp"
+              aria-label={
+                directWhatsappDisplay
+                  ? `Escribir por WhatsApp al ${directWhatsappDisplay}`
+                  : "Escribir por WhatsApp"
+              }
+              title="Abrir WhatsApp"
+              target="_blank"
+              rel="noreferrer"
             >
-              <Phone size={15} aria-hidden="true" />
-              <span>{contact.phone}</span>
+              <MessageCircle size={15} aria-hidden="true" />
+              <span>{directWhatsappDisplay ?? "WhatsApp"}</span>
             </a>
           )}
           <Link className="btn btn-primary btn-small header-cta" href="/contacto">
@@ -205,14 +217,12 @@ export function SiteHeader() {
               Pedir cotización
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            {(directWhatsapp || directPhone) && (
+            {directWhatsapp && (
               <div className="mobile-contact-links">
-                {directWhatsapp && (
-                  <a href={directWhatsapp} target="_blank" rel="noreferrer">
-                    WhatsApp
-                  </a>
-                )}
-                {directPhone && <a href={directPhone}>{contact.phone}</a>}
+                <a href={directWhatsapp} target="_blank" rel="noreferrer">
+                  WhatsApp
+                  {directWhatsappDisplay ? ` ${directWhatsappDisplay}` : ""}
+                </a>
               </div>
             )}
           </div>

@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { HangingHook } from "@/components/home/HangingHook";
-import { contact, phoneHref, whatsappHref } from "@/content/site";
+import { whatsappDisplay, whatsappHref } from "@/content/site";
 
 export function OrangeCta() {
   const directWhatsapp = whatsappHref(
     "Hola, me gustaría pedir una cotización para mi proyecto.",
   );
-  const directPhone = phoneHref();
+  const display = whatsappDisplay();
 
   return (
     <section className="orange-cta" aria-labelledby="orange-cta-title">
@@ -26,12 +26,6 @@ export function OrangeCta() {
               Solicitar cotización
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            {directPhone && (
-              <a href={directPhone} className="btn btn-ghost-ink">
-                <Phone size={17} aria-hidden="true" />
-                {contact.phone}
-              </a>
-            )}
             {directWhatsapp && (
               <a
                 href={directWhatsapp}
@@ -40,7 +34,7 @@ export function OrangeCta() {
                 className="btn btn-ghost-ink"
               >
                 <MessageCircle size={17} aria-hidden="true" />
-                Escribir por WhatsApp
+                WhatsApp{display ? ` ${display}` : ""}
               </a>
             )}
           </div>

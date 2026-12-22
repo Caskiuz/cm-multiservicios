@@ -7,7 +7,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Phone,
 } from "lucide-react";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -16,7 +15,7 @@ import {
   contact,
   emailHref,
   hasConfiguredContact,
-  phoneHref,
+  whatsappDisplay,
   whatsappHref,
 } from "@/content/site";
 import { isQuoteDeliveryConfigured } from "@/lib/quote-delivery";
@@ -36,11 +35,10 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactPage() {
   const quoteReady = isQuoteDeliveryConfigured();
   const wa = whatsappHref("Hola, me gustaría pedir una cotización para mi proyecto.");
-  const tel = phoneHref();
+  const display = whatsappDisplay();
   const mail = emailHref();
   const channelNames = [
     wa ? "WhatsApp" : null,
-    tel ? "teléfono" : null,
     mail ? "correo" : null,
   ].filter((name): name is string => Boolean(name));
   const channelList =
@@ -74,10 +72,15 @@ export default function ContactPage() {
             Ir al formulario
             <ArrowDown size={17} aria-hidden="true" />
           </Link>
-          {tel && (
-            <a href={tel} className="btn btn-outline">
-              <Phone size={17} aria-hidden="true" />
-              Llamar al {contact.phone}
+          {wa && (
+            <a
+              href={wa}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline"
+            >
+              <MessageCircle size={17} aria-hidden="true" />
+              WhatsApp{display ? ` ${display}` : ""}
             </a>
           )}
         </div>
@@ -102,11 +105,14 @@ export default function ContactPage() {
                 <span>
                   El formulario todavía no envía solicitudes. Estamos
                   configurando el correo de recepción.
-                  {tel && (
+                  {wa && display && (
                     <>
                       {" "}
-                      También puedes llamarnos al{" "}
-                      <a href={tel}>{contact.phone}</a>.
+                      También puedes escribirnos por WhatsApp al{" "}
+                      <a href={wa} target="_blank" rel="noreferrer">
+                        {display}
+                      </a>
+                      .
                     </>
                   )}
                 </span>
@@ -133,20 +139,7 @@ export default function ContactPage() {
                     </span>
                     <span>
                       <strong>WhatsApp</strong>
-                      <small>Abrir una conversación</small>
-                    </span>
-                  </a>
-                </li>
-              )}
-              {tel && (
-                <li>
-                  <a href={tel}>
-                    <span className="contact-channel-icon">
-                      <Phone size={19} aria-hidden="true" />
-                    </span>
-                    <span>
-                      <strong>Teléfono</strong>
-                      <small>{contact.phone}</small>
+                      <small>{display ?? "Abrir una conversación"}</small>
                     </span>
                   </a>
                 </li>

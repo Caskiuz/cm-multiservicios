@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
-import { contact, phoneHref } from "@/content/site";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { whatsappDisplay, whatsappHref } from "@/content/site";
 
 type CtaBandProps = {
   title?: string;
@@ -11,7 +11,10 @@ export function CtaBand({
   title = "¿TIENES UN PROYECTO EN MENTE?",
   text = "Cuéntanos qué necesitas y te orientamos sobre los siguientes pasos.",
 }: CtaBandProps) {
-  const tel = phoneHref();
+  const wa = whatsappHref(
+    "Hola, me gustaría pedir una cotización para mi proyecto.",
+  );
+  const display = whatsappDisplay();
 
   return (
     <section className="cta-band" aria-labelledby="cta-band-title">
@@ -29,10 +32,15 @@ export function CtaBand({
               Pedir cotización
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            {tel && (
-              <a href={tel} className="btn btn-ghost-ink">
-                <Phone size={17} aria-hidden="true" />
-                {contact.phone}
+            {wa && (
+              <a
+                href={wa}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost-ink"
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                WhatsApp{display ? ` ${display}` : ""}
               </a>
             )}
           </div>
