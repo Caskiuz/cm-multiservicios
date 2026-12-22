@@ -230,6 +230,7 @@ export function SequenceAct({ act }: { act: SequenceActData }) {
       id={`act-${act.id}`}
       className="sequence-act"
       data-motion="loading"
+      data-stage={activeStage}
       aria-labelledby={headingId}
       aria-busy="false"
       style={{ "--sequence-progress": 0 } as CSSProperties}
@@ -260,6 +261,11 @@ export function SequenceAct({ act }: { act: SequenceActData }) {
               className="sequence-canvas"
               role="img"
               aria-label={act.wideAlt}
+            />
+            <div
+              key={activeStage}
+              className="sequence-depth-frame"
+              aria-hidden="true"
             />
           </div>
 

@@ -15,7 +15,7 @@
 - `pnpm typecheck`: correcto.
 - `pnpm check:assets`: los dos manifiestos dentro de presupuesto.
 - `pnpm build`: 17 rutas.
-- `pnpm test:e2e`: 12 pruebas superadas (portada, scroll de la secuencia, cabecera,
+- `pnpm test:e2e`: 13 pruebas superadas (portada, scroll de la escena 3D, gancho 3D, cabecera,
   menú móvil, navegación, galería/lightbox, validación del formulario, 404,
   movimiento reducido y landscape corto).
 - Auditoría axe con etiquetas WCAG 2 A/AA, 2.1 AA y 2.2 AA: 0 violaciones en las
@@ -24,8 +24,12 @@
 ## Comprobaciones manuales
 
 - Emblema 3D con fallback de póster, separación suave al hacer scroll y parallax.
-- Secuencias A y B: precarga cerca del viewport, canvas nítido, scrub reversible,
-  cambio de fase y póster estático en fallback.
+- Escena exterior 3D: grúa de torre, estructura, cubierta, carpintería y paisajismo
+  construidos por geometría; cámara asociada al scroll y fallback de póster.
+- Secuencia interior: precarga cerca del viewport, canvas nítido, scrub reversible,
+  cambio de fase, cámara con profundidad y póster estático en fallback.
+- Gancho 3D: viga, carro, cadena y gancho con balanceo, cargado solo al acercarse
+  al viewport y con fallback SVG.
 - Menú móvil en `<dialog>`: bloqueo de scroll, Escape, enlaces y retorno de foco.
 - Galería: filtros, lightbox, flechas de teclado y cierre.
 - Formulario: errores accesibles en cliente; sin configuración de Resend devuelve
@@ -33,8 +37,10 @@
 - Sin JavaScript: el contenido y las fases siguen visibles.
 - Landscape corto: la portada y las secuencias pasan al layout apilado en lugar de
   recortarse.
-- Payload medido en la primera carga de producción: ~0,94 MiB, de los cuales
-  ~372 KiB son JavaScript comprimido.
+- Payload medido sobre el build de producción: ~0,94 MiB en la primera carga
+  (≈366 KiB de JavaScript comprimido) y ~2,5 MiB después de recorrer todas las
+  secciones, incluyendo los frames de la secuencia interior. Las escenas 3D
+  adicionales se importan de forma diferida.
 
 ## Pendiente de decisión del propietario
 

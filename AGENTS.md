@@ -29,7 +29,9 @@ This repository is the cinematic site for CM Multiservicios.
   deliberately returns 503.
 - Scroll sequences are generated assets. Do not hand-edit files under
   `public/sequences`; rebuild them with `scripts/media/build_sequence_frames.py`
-  and `scripts/media/optimize_frames.py`, then run `pnpm check:assets`.
+  and `scripts/media/optimize_frames.py`, then run `pnpm check:assets`. The home's
+  exterior transformation now uses `ObraAct`/`ObraScene`; the archived `seq-a`
+  frames are retained but not requested.
 - Keep real DOM copy and headings; canvas and WebGL are visual layers only.
 - Original brand references, the reference video and generation intermediates
   stay in `assets-src/` and are intentionally ignored by Git.
@@ -37,6 +39,12 @@ This repository is the cinematic site for CM Multiservicios.
   that distinction in copy and metadata.
 - The site is deployed on Vercel. Use the checked-in `vercel` CLI dependency;
   avoid the `npx` wrapper.
+- The live 3D acts are procedural Three.js scenes: `HeroScene` (emblem),
+  `ObraScene` (crane/construction) and `HookScene` (CTA hook). They must keep
+  static fallbacks for reduced motion, missing WebGL and short landscapes.
+- Do not call `renderer.forceContextLoss()` in scene cleanup: React Strict Mode
+  runs effect setup twice in development, and forcing a lost context makes the
+  second setup fail. Dispose resources, stop animation frames and remove listeners.
 
 Useful references: `docs/ASSETS.md` (provenance), `README.md` (workflow and
 deployment), and the local `motion-website` DSH skill for frame-scrubbing budgets.

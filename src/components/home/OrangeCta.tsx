@@ -1,29 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { HangingHook } from "@/components/home/HangingHook";
 import { whatsappHref } from "@/content/site";
-
-function HangingRoller() {
-  return (
-    <div className="hanging-tool" aria-hidden="true">
-      <div className="hanging-chain">
-        {Array.from({ length: 11 }, (_, index) => (
-          <span key={index} className="chain-link" />
-        ))}
-      </div>
-      <div className="hanging-roller">
-        <Image
-          src="/media/tool-hanging.webp"
-          alt=""
-          fill
-          sizes="(max-width: 850px) 48vw, 30vw"
-          quality={92}
-          style={{ objectFit: "contain" }}
-        />
-      </div>
-    </div>
-  );
-}
 
 export function OrangeCta() {
   const directWhatsapp = whatsappHref(
@@ -66,7 +44,7 @@ export function OrangeCta() {
           </div>
         </div>
 
-        <HangingRoller />
+        <HangingHook />
       </div>
 
       <div className="orange-marquee" aria-hidden="true">

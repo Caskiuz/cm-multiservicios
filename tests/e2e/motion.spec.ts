@@ -9,13 +9,15 @@ test.describe("Movimiento reducido", () => {
   }) => {
     await page.goto("/");
     await expect(page.locator("#hero")).toHaveAttribute("data-motion", "static");
-    await expect(page.locator("#act-seq-a")).toHaveAttribute(
+    await expect(page.locator("#act-obra")).toHaveAttribute(
       "data-motion",
       "static",
     );
     await expect(
-      page.locator("#act-seq-a .sequence-stage-list"),
+      page.locator("#act-obra .sequence-stage-list"),
     ).toBeVisible();
+    await expect(page.locator(".hook-art")).not.toHaveClass(/is-ready/);
+    await expect(page.locator(".hook-art .hook-fallback")).toBeVisible();
   });
 
   test("la portada no tiene violaciones automáticas de accesibilidad", async ({
@@ -35,12 +37,12 @@ test.describe("Landscape corto", () => {
   test("usa el layout apilado para no recortar la portada", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#hero")).toHaveAttribute("data-motion", "static");
-    await expect(page.locator("#act-seq-a")).toHaveAttribute(
+    await expect(page.locator("#act-obra")).toHaveAttribute(
       "data-motion",
       "static",
     );
     await expect(
-      page.locator("#act-seq-a .sequence-stage-list"),
+      page.locator("#act-obra .sequence-stage-list"),
     ).toBeVisible();
   });
 });

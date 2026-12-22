@@ -13,8 +13,9 @@ Next.js: frontend, páginas estáticas y endpoint de cotización en el mismo lug
 - Tailwind CSS 4 como capa base de estilos; el sistema visual vive en
   `src/app/globals.css`.
 - GSAP + ScrollTrigger para coreografía; Lenis para scroll suave en punteros finos.
-- Three.js para la escena WebGL del emblema CM.
-- Canvas 2D + frames AVIF/WebP pre-decodificados para las secuencias con scroll.
+- Three.js para el hero del emblema CM, la escena 3D de obra y el gancho final.
+- Canvas 2D + frames AVIF/WebP pre-decodificados para la secuencia interior con
+  scroll (la transformación exterior ya es una escena WebGL en tiempo real).
 - Resend + Zod para el formulario de cotización.
 - Vitest no está incluido; las pruebas de comportamiento y accesibilidad están en
   Playwright (`tests/e2e`).
@@ -67,6 +68,23 @@ No hay CMS: los cambios de copy se hacen en esos archivos y se versionan con el
 código. Las imágenes de la galería y las secuencias están etiquetadas como
 **visualizaciones**; no se presentan como obras ejecutadas.
 
+## Escenas 3D
+
+- **Hero**: emblema CM en planos, cubos y rejilla, con parallax y separación por
+  scroll.
+- **Obra**: escena procedural en tiempo real (sin GLB externo) con grúa de torre,
+  estructura, cerramientos, cubierta, ventanas encendidas, paisajismo y una cámara
+  que recorre la obra. Las etapas se construyen con geometría 3D, no con barridos
+  de fotogramas.
+- **Gancho**: viga, carro, cadena y gancho industrial en WebGL, con fallback SVG.
+- **Interior**: conserva los frames fotográficos, pero los cambios de etapa usan
+  una cámara con profundidad y un marco 3D. La escena 3D de obra es la
+  transformación exterior principal.
+
+Las escenas WebGL se importan dinámicamente cuando se acercan al viewport, pausan
+su render fuera de pantalla y tienen fallback estático si falta WebGL o el usuario
+prefiere movimiento reducido.
+
 ## Variables de entorno
 
 Copia `.env.example` a `.env.local` y rellena lo que corresponda.
@@ -109,7 +127,8 @@ Los originales de marca, las placas generadas y los frames intermedios viven en
 - Galería: `public/media/gallery/*.webp`.
 - Vehículos: `public/media/vans/*.webp` (recortes con fondo transparente).
 - Secuencias: `public/sequences/seq-a` y `public/sequences/seq-b`, con manifiesto,
-  frames AVIF/WebP y posters.
+  frames AVIF/WebP y posters. La home ya no solicita `seq-a`: esa transformación se
+  renderiza en 3D. Sus frames pre-renderizados se conservan como archivo.
 
 Para regenerar los frames de una secuencia:
 
@@ -157,11 +176,12 @@ Notas:
 
 - `prefers-reduced-motion`, `saveData`, conexiones 2G y ventanas landscape de menos
   de 560 px de alto usan la versión estática: sin pinning, sin Lenis y sin frames
-  animados. Las secuencias muestran su póster y la lista completa de fases.
+  animados. La obra y la secuencia muestran su póster y la lista completa de fases;
+  el gancho usa su versión SVG.
 - Sin JavaScript el contenido principal, la galería y las fases siguen en el HTML.
 - El menú móvil, la galería y el lightbox usan `<dialog>` nativo con gestión de foco.
-- Las pruebas `tests/e2e` cubren navegación, scroll, menú, galería, formulario en
-  cliente, 404, movimiento reducido y una auditoría axe de la portada.
+- Las pruebas `tests/e2e` cubren navegación, scroll de la escena 3D, menú, galería,
+  formulario en cliente, 404, movimiento reducido y una auditoría axe de la portada.
 
 ## Créditos
 

@@ -6,23 +6,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { shouldUseStaticFallback } from "@/lib/motion/environment";
+import { supportsWebGl } from "@/lib/motion/webgl";
 import { services } from "@/content/services";
 
 const HeroScene = dynamic(() => import("@/components/home/HeroScene"), {
   ssr: false,
 });
-
-function supportsWebGl() {
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") || canvas.getContext("webgl")),
-    );
-  } catch {
-    return false;
-  }
-}
 
 const tickerItems = [...services.map((service) => service.name), "Y mucho más"];
 

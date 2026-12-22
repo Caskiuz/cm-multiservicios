@@ -50,25 +50,35 @@ mantener cámara y composición.
 | `public/media/gallery/interior-obra.webp` | `interior-obra-limpia.jpg` | Edición con Kontext del interior terminado a obra; segunda edición para retirar el sofá. |
 | `public/media/gallery/interior-acabados.webp` | `interior-medio.jpg` | Edición con Kontext del interior terminado a estancia vacía con cocina. |
 | `public/media/gallery/interior-detalle.webp` | `interior-detail.jpg` | FLUX texto a imagen; detalle de pared, puerta y jarrón. |
-| `public/media/tool-hanging.webp` | `tool-hanging.jpg` | FLUX texto a imagen de rodillo sobre fondo negro; recorte con rembg. |
 
-Los frames de `public/sequences` se montaron después a partir de tres placas por
-secuencia, con una transición de barrido suave y un empuje de cámara muy leve.
-La secuencia exterior usa:
+El rodillo aislado de la versión anterior se sustituyó por el gancho industrial de
+la escena 3D del cierre; la imagen ya no forma parte de `public/`.
 
-1. `exterior-estructura-limpia.jpg` (estructura).
-2. `kontext-test-1797943820.jpg` (vivienda en obra, edición de la vivienda terminada).
-3. `cf-1797943767.jpg` (vivienda terminada).
-
-La secuencia interior usa:
+Los frames de `public/sequences/seq-b` se montaron a partir de estas tres placas,
+con una transición de barrido suave:
 
 1. `interior-obra-limpia.jpg`.
 2. `interior-medio.jpg`.
 3. `interior-final.jpg`.
 
+La secuencia exterior pre-renderizada (`public/sequences/seq-a`) se conserva como
+archivo, pero la home ya no la solicita: la transformación exterior se renderiza en
+tiempo real con la escena `ObraScene`. Sus placas de origen eran:
+
+1. `exterior-estructura-limpia.jpg` (estructura).
+2. `kontext-test-1797943820.jpg` (vivienda en obra, edición de la vivienda terminada).
+3. `cf-1797943767.jpg` (vivienda terminada).
+
 El script `scripts/media/build_sequence_frames.py` produce 60 PNG por secuencia;
 `scripts/media/optimize_frames.py` los convierte a AVIF y WebP con distintos anchos
 y `scripts/media/check_budget.py` verifica los límites de peso.
+
+### Escenas 3D
+
+`HeroScene`, `ObraScene` y `HookScene` son escenas procedurales creadas con
+Three.js para esta web. No usan modelos GLB, texturas de terceros ni material con
+licencias adicionales. La geometría, los materiales, las luces y el movimiento se
+definen en `src/components/home/`.
 
 ## Prompts principales
 

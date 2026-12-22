@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { ServicesAct } from "@/components/home/ServicesAct";
+import { ObraAct } from "@/components/home/ObraAct";
 import { SequenceAct } from "@/components/home/SequenceAct";
 import { FleetAct } from "@/components/home/FleetAct";
 import { ProcessAct } from "@/components/home/ProcessAct";
@@ -19,7 +20,7 @@ export default function Home() {
     <>
       <Hero />
       <ServicesAct />
-      <SequenceAct act={sequenceActs["seq-a"]} />
+      <ObraAct act={sequenceActs["seq-a"]} />
       <FleetAct />
       <SequenceAct act={sequenceActs["seq-b"]} />
       <ProcessAct />

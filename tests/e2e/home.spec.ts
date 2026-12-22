@@ -30,9 +30,9 @@ test.describe("Home cinematográfica", () => {
     await expect(header).not.toHaveClass(/is-hidden/);
   });
 
-  test("la secuencia exterior se precarga y avanza con el scroll", async ({ page }) => {
+  test("la escena exterior 3D avanza con el scroll", async ({ page }) => {
     await page.goto("/");
-    const section = page.locator("#act-seq-a");
+    const section = page.locator("#act-obra");
     await section.evaluate((element) => {
       window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top);
     });
@@ -55,6 +55,24 @@ test.describe("Home cinematográfica", () => {
       height: element.height,
     }));
     expect(canvas.width).toBeGreaterThan(600);
+    expect(canvas.height).toBeGreaterThan(300);
+  });
+
+  test("el gancho 3D del cierre se monta y dibuja", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".orange-cta").evaluate((element) => {
+      window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top);
+    });
+    await expect(page.locator(".hook-art")).toHaveClass(/is-ready/, {
+      timeout: 90_000,
+    });
+    const canvas = await page.locator(".hook-art canvas").evaluate(
+      (element: HTMLCanvasElement) => ({
+        width: element.width,
+        height: element.height,
+      }),
+    );
+    expect(canvas.width).toBeGreaterThan(300);
     expect(canvas.height).toBeGreaterThan(300);
   });
 });
