@@ -9,6 +9,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_PHONE: "655 36 01 18"
+      NEXT_PUBLIC_SERVICE_AREA: "Soria"
     steps:
       - uses: actions/checkout@v4
 

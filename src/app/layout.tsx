@@ -4,10 +4,11 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
-import { site, SITE_URL } from "@/content/site";
+import { hasConfiguredContact, site, SITE_URL } from "@/content/site";
 import { isQuoteDeliveryConfigured } from "@/lib/quote-delivery";
 
 const quoteDeliveryReady = isQuoteDeliveryConfigured();
+const hasPublicContact = hasConfiguredContact;
 
 const archivoBlack = localFont({
   src: "./fonts/archivo-black-latin-400-normal.woff2",
@@ -73,7 +74,7 @@ export const metadata: Metadata = {
     images: ["/og.jpg"],
   },
   robots: {
-    index: quoteDeliveryReady,
+    index: quoteDeliveryReady || hasPublicContact,
     follow: true,
   },
 };

@@ -75,4 +75,25 @@ test.describe("Home cinematográfica", () => {
     expect(canvas.width).toBeGreaterThan(300);
     expect(canvas.height).toBeGreaterThan(300);
   });
+
+  test("el teléfono y la zona de servicio son visibles como contacto", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const headerPhone = page.locator(".header-phone");
+    await expect(headerPhone).toBeVisible();
+    await expect(headerPhone).toHaveAttribute("href", "tel:655360118");
+    await expect(headerPhone).toContainText("655 36 01 18");
+    await expect(page.locator(".footer-contact")).toContainText("Soria");
+
+    await page.goto("/contacto");
+    await expect(
+      page
+        .locator(".page-hero-actions")
+        .getByRole("link", { name: /llamar al 655 36 01 18/i }),
+    ).toBeVisible();
+    await expect(page.locator(".contact-channels")).toContainText(
+      "655 36 01 18",
+    );
+  });
 });

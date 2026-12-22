@@ -498,6 +498,23 @@ main {
   flex: none;
 }
 
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 2px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.header-phone:hover {
+  color: var(--orange-ink);
+}
+
 .header-cta {
   min-height: 40px;
 }
@@ -2322,6 +2339,12 @@ main {
   line-height: 1.55;
 }
 
+.page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
 .page-hero-hud {
   display: flex;
   align-items: flex-end;
@@ -3186,6 +3209,11 @@ main {
   color: var(--orange-ink);
 }
 
+.contact-demo-note a {
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+}
+
 .contact-channels li {
   background: var(--paper);
 }
@@ -3596,6 +3624,13 @@ main {
   color: rgba(17, 19, 21, 0.76);
   font-size: 0.99rem;
   line-height: 1.5;
+}
+
+.cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -4728,6 +4763,21 @@ main {
 @media (max-width: 420px) {
   .hanging-tool.hook-art {
     width: min(100%, 280px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .header-phone {
+    display: none;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 700px) {
+  .header-phone {
+    display: inline-flex;
+    gap: 5px;
+    padding: 6px 0;
+    font-size: 0.57rem;
   }
 }
 

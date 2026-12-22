@@ -97,6 +97,14 @@ export function SiteFooter() {
                 </span>
               </li>
             )}
+            {contact.serviceArea && (
+              <li>
+                <span>
+                  <MapPin size={16} aria-hidden="true" />
+                  {contact.serviceArea}
+                </span>
+              </li>
+            )}
             {!wa && !tel && !mail && (
               <li>
                 <span>

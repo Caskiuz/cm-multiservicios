@@ -121,15 +121,15 @@ export const processSteps = [
 
 export const fleet = [
   {
-    image: "/media/vans/van-01.webp",
-    alt: "Furgoneta blanca de trabajo vista de tres cuartos",
+    image: "/media/vans/van-01-livery.webp",
+    alt: "Furgoneta de servicio de CM Multiservicios vista de tres cuartos, rotulada con el logotipo y el teléfono 655 36 01 18",
     label: "Vehículo de servicio",
     caption: "Preparados para llegar con herramientas y materiales.",
     position: "center",
   },
   {
-    image: "/media/vans/van-02.webp",
-    alt: "Furgoneta blanca de trabajo vista de tres cuartos",
+    image: "/media/vans/van-02-livery.webp",
+    alt: "Furgoneta de servicio de CM Multiservicios vista de tres cuartos, rotulada con el logotipo y el teléfono 655 36 01 18",
     label: "Unidad de trabajo",
     caption: "Vehículos de servicio para acercarnos a tu proyecto.",
     position: "center",

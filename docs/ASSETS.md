@@ -19,11 +19,29 @@ aporte fotos propias de proyectos, deben sustituir a estas imágenes y actualiza
 | `public/brand/brand-board.webp` | Versión optimizada de la pieza de marca suministrada. |
 | `src/app/icon.png`, `src/app/apple-icon.png` | Emblema sobre fondo papel. |
 | `public/og.jpg` | Composición propia con el emblema, una placa de vivienda generada y tipografía del proyecto. |
-| `public/media/vans/*.webp` | Fotos de vehículos suministradas, recortadas con rembg. |
+| `public/media/vans/van-01-livery.webp`, `van-02-livery.webp` | Fotos de vehículos suministradas, recortadas con rembg y rotuladas con el emblema, la tipografía del sitio y el teléfono 655 36 01 18. |
 
 El logotipo se usa como referencia de identidad: colores, herramientas y claim
 «Soluciones en un solo lugar». El emblema limpio es una versión de trabajo para la
 web; conviene sustituirlo por el archivo vectorial oficial si el negocio lo aporta.
+
+## Rotulación de furgonetas
+
+Los recortes limpios se conservan en `assets-src/vans/*-clean.webp`. La rotulación
+se compone con el emblema limpio, Archivo Black, Archivo e IBM Plex Mono, y el
+teléfono indicado por el propietario: **655 36 01 18**. El número no se copió del
+texto de la foto de referencia; se introdujo como dato del propietario.
+
+La composición se hace en dos pasos reproducibles:
+
+```bash
+node scripts/media/render_van_livery.mjs
+python scripts/media/apply_van_livery.py
+```
+
+El segundo paso proyecta los vinilos sobre los planos laterales de cada furgoneta
+con una homografía. Los archivos finales usan el sufijo `-livery.webp` para no
+reutilizar versiones antiguas de la caché de imágenes.
 
 ## Placas generadas
 

@@ -103,10 +103,16 @@ Copia `.env.example` a `.env.local` y rellena lo que corresponda.
 Si falta la configuración de Resend, `POST /api/cotizacion` responde `503` con un
 mensaje explícito. La interfaz nunca simula un envío correcto.
 
-Mientras falte cualquiera de las tres variables de Resend, la build se comporta
-como demostración: `/contacto` muestra un aviso visible, el envío devuelve `503`
-y la metadata marca el sitio como `noindex`. Al definir las variables y volver a
-desplegar se activan el envío real y la indexación.
+Mientras falten las variables de Resend, `/contacto` muestra el aviso visible y el
+envío devuelve `503`. Si además no hay ningún canal público, la metadata marca el
+sitio como `noindex`; en cuanto existe un teléfono, WhatsApp o correo público (o
+Resend configurado), el sitio puede indexarse. El despliegue actual usa el
+teléfono **655 36 01 18** y **Soria** como zona de servicio.
+
+El teléfono se muestra como canal directo en la cabecera de escritorio, las bandas
+CTA, el bloque naranja de la home, la página de contacto, el pie y el menú móvil.
+Las furgonetas de la sección de empresa también llevan el logo y el número
+rotulados.
 
 ### Flujo de cotización
 
@@ -125,7 +131,9 @@ Los originales de marca, las placas generadas y los frames intermedios viven en
 - Emblema limpio: `public/brand/emblem.png`; iconos de app en `src/app/icon.png` y
   `src/app/apple-icon.png`; imagen social `public/og.jpg`.
 - Galería: `public/media/gallery/*.webp`.
-- Vehículos: `public/media/vans/*.webp` (recortes con fondo transparente).
+- Furgonetas: `public/media/vans/van-01-livery.webp` y
+  `public/media/vans/van-02-livery.webp`, rotuladas con el emblema, el nombre y el
+  teléfono. Los recortes limpios quedan en `assets-src/vans/*-clean.webp`.
 - Secuencias: `public/sequences/seq-a` y `public/sequences/seq-b`, con manifiesto,
   frames AVIF/WebP y posters. La home ya no solicita `seq-a`: esa transformación se
   renderiza en 3D. Sus frames pre-renderizados se conservan como archivo.
@@ -140,6 +148,17 @@ python scripts/media/optimize_frames.py assets-src/sequences/seq-b/raw \
   --out public/sequences/seq-b --config config/motion/seq-b.json --poster-at 0.82
 pnpm check:assets
 ```
+
+Para regenerar la rotulación de las furgonetas:
+
+```bash
+node scripts/media/render_van_livery.mjs
+python scripts/media/apply_van_livery.py
+```
+
+El render de los vinilos usa Playwright para componer el emblema y las fuentes
+locales; admite `VAN_PHONE` para cambiar el teléfono. La composición final sobre
+las furgonetas se hace con Pillow y numpy.
 
 Los scripts `optimize_frames.py` y `check_budget.py` son una adaptación de
 [motion-site-kit](https://github.com/dimeloper/motion-site-kit) (MIT). El detalle
@@ -167,7 +186,8 @@ Notas:
 - El proyecto está pensado para el plan Hobby de Vercel; si el sitio se usa con
   fines comerciales conviene revisar los términos del plan o usar Vercel Pro.
 - El formulario necesita las tres variables de Resend en Production. Sin ellas la
-  web se puede ver, pero no se consideraría terminada.
+  web sigue funcionando con el teléfono como canal directo, pero el envío de
+  solicitudes queda en modo aviso.
 - Si `vercel git connect` responde «You need to add a Login Connection to your
   GitHub account», añade GitHub en
   https://vercel.com/account/login-connections y repite el comando.

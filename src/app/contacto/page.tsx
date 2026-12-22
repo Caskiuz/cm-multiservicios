@@ -38,6 +38,22 @@ export default function ContactPage() {
   const wa = whatsappHref("Hola, me gustaría pedir una cotización para mi proyecto.");
   const tel = phoneHref();
   const mail = emailHref();
+  const channelNames = [
+    wa ? "WhatsApp" : null,
+    tel ? "teléfono" : null,
+    mail ? "correo" : null,
+  ].filter((name): name is string => Boolean(name));
+  const channelList =
+    channelNames.length > 1
+      ? `${channelNames.slice(0, -1).join(", ")} o ${channelNames[channelNames.length - 1]}`
+      : channelNames[0];
+  const lead = !quoteReady
+    ? hasConfiguredContact && channelList
+      ? `El formulario está en modo demostración, pero puedes contactarnos por ${channelList}.`
+      : "Esta es una versión de demostración del sitio. El formulario y los canales de contacto están en preparación."
+    : hasConfiguredContact && channelList
+      ? `Rellena el formulario con lo que necesitas. Si lo prefieres, también puedes escribirnos directamente por ${channelList}.`
+      : "Rellena el formulario con lo que necesitas y te responderemos por el medio que nos indiques.";
 
   return (
     <>
@@ -50,19 +66,21 @@ export default function ContactPage() {
             tienes en mente.
           </>
         }
-        lead={
-          !quoteReady
-            ? "Esta es una versión de demostración del sitio. El formulario y los canales de contacto están en preparación."
-            : hasConfiguredContact
-            ? "Rellena el formulario con lo que necesitas. Si lo prefieres, también puedes escribirnos directamente por WhatsApp, teléfono o correo."
-            : "Rellena el formulario con lo que necesitas y te responderemos por el medio que nos indiques."
-        }
+        lead={lead}
         marker="/ CONTACTO"
       >
-        <Link href="#formulario-cotizacion" className="btn btn-primary">
-          Ir al formulario
-          <ArrowDown size={17} aria-hidden="true" />
-        </Link>
+        <div className="page-hero-actions">
+          <Link href="#formulario-cotizacion" className="btn btn-primary">
+            Ir al formulario
+            <ArrowDown size={17} aria-hidden="true" />
+          </Link>
+          {tel && (
+            <a href={tel} className="btn btn-outline">
+              <Phone size={17} aria-hidden="true" />
+              Llamar al {contact.phone}
+            </a>
+          )}
+        </div>
       </PageHero>
 
       <section className="contact-main" aria-labelledby="contact-main-title">
@@ -81,8 +99,17 @@ export default function ContactPage() {
             {!quoteReady && (
               <p className="contact-demo-note">
                 <Info size={16} aria-hidden="true" />
-                El formulario todavía no envía solicitudes. Estamos
-                configurando el correo de recepción.
+                <span>
+                  El formulario todavía no envía solicitudes. Estamos
+                  configurando el correo de recepción.
+                  {tel && (
+                    <>
+                      {" "}
+                      También puedes llamarnos al{" "}
+                      <a href={tel}>{contact.phone}</a>.
+                    </>
+                  )}
+                </span>
               </p>
             )}
 

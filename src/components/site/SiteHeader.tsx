@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import clsx from "clsx";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { contact, navigation, phoneHref, site, whatsappHref } from "@/content/site";
@@ -106,6 +106,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
+          {directPhone && (
+            <a
+              href={directPhone}
+              className="header-phone"
+              aria-label={`Llamar al ${contact.phone}`}
+            >
+              <Phone size={15} aria-hidden="true" />
+              <span>{contact.phone}</span>
+            </a>
+          )}
           <Link className="btn btn-primary btn-small header-cta" href="/contacto">
             Pedir cotización
             <ArrowUpRight size={15} aria-hidden="true" />
