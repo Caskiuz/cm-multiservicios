@@ -1,0 +1,37 @@
+{
+  "count": 60,
+  "formats": [
+    "avif",
+    "webp"
+  ],
+  "widths": [
+    640,
+    960,
+    1280
+  ],
+  "aspect": 1.777778,
+  "pattern": "{width}/{format}/{index}.{format}",
+  "padding": 4,
+  "poster": {
+    "frame": 48,
+    "files": {
+      "640": "poster/640.webp",
+      "960": "poster/960.webp",
+      "1280": "poster/1280.webp"
+    }
+  },
+  "bytes": {
+    "640": {
+      "avif": 547680,
+      "webp": 694806
+    },
+    "960": {
+      "avif": 1106640,
+      "webp": 1416632
+    },
+    "1280": {
+      "avif": 1829025,
+      "webp": 2213090
+    }
+  }
+}

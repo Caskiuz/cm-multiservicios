@@ -1,0 +1,167 @@
+# CM Multiservicios
+
+Sitio web cinematográfico para **CM Multiservicios**: una home de scrollytelling
+con 3D real, secuencias de transformación controladas por scroll y HUD editorial,
+más páginas de servicios, empresa, trabajos, contacto y privacidad.
+
+El proyecto está pensado para desplegarse en **Vercel** como una sola aplicación
+Next.js: frontend, páginas estáticas y endpoint de cotización en el mismo lugar.
+
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript estricto.
+- Tailwind CSS 4 como capa base de estilos; el sistema visual vive en
+  `src/app/globals.css`.
+- GSAP + ScrollTrigger para coreografía; Lenis para scroll suave en punteros finos.
+- Three.js para la escena WebGL del emblema CM.
+- Canvas 2D + frames AVIF/WebP pre-decodificados para las secuencias con scroll.
+- Resend + Zod para el formulario de cotización.
+- Vitest no está incluido; las pruebas de comportamiento y accesibilidad están en
+  Playwright (`tests/e2e`).
+
+## Desarrollo
+
+Requiere Node 22 o superior y pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Abre `http://localhost:3000`. En Windows, si accedes por `127.0.0.1` en lugar de
+`localhost`, el HMR de Next puede bloquearse; por eso `allowedDevOrigins` incluye
+ambas direcciones en `next.config.ts`.
+
+Comandos útiles:
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm check:assets
+pnpm build
+pnpm start
+pnpm verify
+```
+
+Pruebas de navegador:
+
+```bash
+# Windows con Microsoft Edge instalado
+$env:PLAYWRIGHT_CHANNEL='msedge'; pnpm test:e2e
+
+# Linux / CI
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+## Contenido
+
+Todo el contenido editable está tipado en `src/content`:
+
+- `site.ts`: marca, navegación, contacto, motivos, proceso y datos de vehículos.
+- `services.ts`: fichas completas de los cuatro servicios.
+- `projects.ts`: galería de visualizaciones y filtros.
+- `sequences.ts`: textos, fases y posters de las dos secuencias.
+
+No hay CMS: los cambios de copy se hacen en esos archivos y se versionan con el
+código. Las imágenes de la galería y las secuencias están etiquetadas como
+**visualizaciones**; no se presentan como obras ejecutadas.
+
+## Variables de entorno
+
+Copia `.env.example` a `.env.local` y rellena lo que corresponda.
+
+| Variable | Uso |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Origen canónico del sitio (metadatos, sitemap, JSON-LD). En Vercel se puede dejar sin definir si usas el dominio de producción del proyecto. |
+| `NEXT_PUBLIC_WHATSAPP` | Número de WhatsApp (solo dígitos o formato internacional). Si está vacío, no se muestra el canal. |
+| `NEXT_PUBLIC_PHONE` | Teléfono visible. |
+| `NEXT_PUBLIC_EMAIL` | Correo público. |
+| `NEXT_PUBLIC_ADDRESS`, `NEXT_PUBLIC_SERVICE_AREA`, `NEXT_PUBLIC_HOURS` | Datos opcionales de empresa; se ocultan si están vacíos. |
+| `RESEND_API_KEY` | Clave de API de Resend para el envío real de solicitudes. |
+| `QUOTE_TO_EMAIL` | Correo que recibe las solicitudes. |
+| `QUOTE_FROM_EMAIL` | Remitente verificado en Resend. |
+
+Si falta la configuración de Resend, `POST /api/cotizacion` responde `503` con un
+mensaje explícito. La interfaz nunca simula un envío correcto.
+
+### Flujo de cotización
+
+`POST /api/cotizacion` valida nombre, servicio, mensaje, consentimiento y al menos
+un canal de contacto; aplica límite de intentos por IP, honeypot y comprobación de
+tiempo mínimo; y envía un correo de texto plano mediante Resend. No hay base de
+datos ni almacenamiento de leads en el repositorio. El formulario está en
+`/contacto` y admite preselección con `?servicio=pintura`, `?servicio=reparaciones`,
+etc.
+
+## Assets y secuencias
+
+Los originales de marca, las placas generadas y los frames intermedios viven en
+`assets-src/`, que no se versiona. Los assets publicados están en `public/`.
+
+- Emblema limpio: `public/brand/emblem.png`; iconos de app en `src/app/icon.png` y
+  `src/app/apple-icon.png`; imagen social `public/og.jpg`.
+- Galería: `public/media/gallery/*.webp`.
+- Vehículos: `public/media/vans/*.webp` (recortes con fondo transparente).
+- Secuencias: `public/sequences/seq-a` y `public/sequences/seq-b`, con manifiesto,
+  frames AVIF/WebP y posters.
+
+Para regenerar los frames de una secuencia:
+
+```bash
+python scripts/media/build_sequence_frames.py
+python scripts/media/optimize_frames.py assets-src/sequences/seq-a/raw \
+  --out public/sequences/seq-a --config config/motion/seq-a.json --poster-at 0.82
+python scripts/media/optimize_frames.py assets-src/sequences/seq-b/raw \
+  --out public/sequences/seq-b --config config/motion/seq-b.json --poster-at 0.82
+pnpm check:assets
+```
+
+Los scripts `optimize_frames.py` y `check_budget.py` son una adaptación de
+[motion-site-kit](https://github.com/dimeloper/motion-site-kit) (MIT). El detalle
+de procedencia, modelos y prompts está en [docs/ASSETS.md](docs/ASSETS.md).
+
+El video de referencia de VIGA y las imágenes originales de marca no se distribuyen
+con el sitio. Las imágenes generadas para la galería son visualizaciones editoriales
+creadas para esta web.
+
+## Despliegue en Vercel
+
+1. Instalar la CLI local: `pnpm install` (ya incluye `vercel@69.7.0`).
+2. Autenticarse: `pnpm exec vercel login` (o usar una sesión existente).
+3. Enlazar: `pnpm exec vercel link`.
+4. Cargar variables de entorno (`RESEND_API_KEY`, `QUOTE_TO_EMAIL`,
+   `QUOTE_FROM_EMAIL`, canales públicos) con `pnpm exec vercel env add` o desde el
+   panel del proyecto.
+5. Conectar el repositorio de GitHub con `pnpm exec vercel git connect`.
+6. Desplegar: `pnpm exec vercel --prod`.
+
+Notas:
+
+- La CLI se instala desde npm y no con el wrapper de `npx` porque ese wrapper
+  intentó descargar un binario externo y falló por DNS en el entorno de desarrollo.
+- El proyecto está pensado para el plan Hobby de Vercel; si el sitio se usa con
+  fines comerciales conviene revisar los términos del plan o usar Vercel Pro.
+- El formulario necesita las tres variables de Resend en Production. Sin ellas la
+  web se puede ver, pero no se consideraría terminada.
+
+## Accesibilidad y movimiento
+
+- `prefers-reduced-motion`, `saveData` y conexiones 2G usan la versión estática:
+  sin pinning, sin Lenis y sin frames animados. Las secuencias muestran su póster y
+  la lista completa de fases.
+- Sin JavaScript el contenido principal, la galería y las fases siguen en el HTML.
+- El menú móvil, la galería y el lightbox usan `<dialog>` nativo con gestión de foco.
+- Las pruebas `tests/e2e` cubren navegación, scroll, menú, galería, formulario en
+  cliente, 404, movimiento reducido y una auditoría axe de la portada.
+
+## Créditos
+
+- GSAP y ScrollTrigger: GreenSock / Webflow.
+- Three.js: three.js authors.
+- Lenis: Darkroom Engineering.
+- Lucide: Lucide Contributors.
+- motion-site-kit: Dimitris Kiriakakis (MIT).
+- Fuentes autoalojadas: Archivo Black, Archivo e IBM Plex Mono (SIL OFL 1.1).
+- Imágenes de marca y vehículos: material aportado para el proyecto.
+- Referencia estructural de información: [Construcciones Chuchi](https://www.construccioneschuchi.com/).

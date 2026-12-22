@@ -1,0 +1,30 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test.describe("Movimiento reducido", () => {
+  test.use({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+
+  test("las escenas pasan a modo estático y el contenido sigue disponible", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("#hero")).toHaveAttribute("data-motion", "static");
+    await expect(page.locator("#act-seq-a")).toHaveAttribute(
+      "data-motion",
+      "static",
+    );
+    await expect(
+      page.locator("#act-seq-a .sequence-stage-list"),
+    ).toBeVisible();
+  });
+
+  test("la portada no tiene violaciones automáticas de accesibilidad", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+});

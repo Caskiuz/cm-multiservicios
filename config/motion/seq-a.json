@@ -1,0 +1,14 @@
+{
+  "output": "public/sequences/seq-a",
+  "frames": { "count": 60, "widths": [640, 960, 1280] },
+  "formats": ["avif", "webp"],
+  "quality": { "avif": 44, "webp": 42 },
+  "budget": {
+    "sequenceBytes": 8388608,
+    "singleFrameBytes": 120000,
+    "phoneRungBytes": 1500000,
+    "phoneRungWidth": 960,
+    "frameCountMin": 60,
+    "frameCountMax": 150
+  }
+}

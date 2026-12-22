@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Home cinematográfica", () => {
+  test("muestra portada, navegación y secciones principales", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveAccessibleName(
+      /todo lo que tu espacio necesita, en un solo lugar/i,
+    );
+    await expect(
+      page.getByRole("navigation", { name: "Navegación principal" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Un oficio para cada detalle/i }),
+    ).toBeAttached();
+    await expect(
+      page.getByRole("link", { name: "Pedir cotización" }).first(),
+    ).toBeVisible();
+  });
+
+  test("la cabecera se oculta al bajar y reaparece al subir", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForFunction(() =>
+      document.documentElement.classList.contains("lenis"),
+    );
+    const header = page.locator(".site-header");
+    await expect(header).not.toHaveClass(/is-hidden/);
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await expect(header).toHaveClass(/is-hidden/);
+    await page.evaluate(() => window.scrollBy(0, -320));
+    await expect(header).not.toHaveClass(/is-hidden/);
+  });
+
+  test("la secuencia exterior se precarga y avanza con el scroll", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("#act-seq-a");
+    await section.evaluate((element) => {
+      window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top);
+    });
+    await expect(section).toHaveAttribute("data-motion", "motion", {
+      timeout: 90_000,
+    });
+    await section.evaluate((element) => {
+      const node = element as HTMLElement;
+      const distance = node.offsetHeight - window.innerHeight;
+      window.scrollTo(
+        0,
+        window.scrollY + node.getBoundingClientRect().top + distance * 0.72,
+      );
+    });
+    await expect(section.locator(".sequence-stage-meta")).toContainText(
+      "Fase 03 / 03",
+    );
+    const canvas = await section.locator("canvas").evaluate((element: HTMLCanvasElement) => ({
+      width: element.width,
+      height: element.height,
+    }));
+    expect(canvas.width).toBeGreaterThan(600);
+    expect(canvas.height).toBeGreaterThan(300);
+  });
+});

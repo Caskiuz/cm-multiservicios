@@ -1,0 +1,18 @@
+# Source-only material and local QA
+assets-src/
+imagenes/
+.qa/
+tests/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+scripts/
+docs/
+.github/
+config/
+.env.*
+!.env.example
+README.md
+AGENTS.md
+playwright.config.ts
