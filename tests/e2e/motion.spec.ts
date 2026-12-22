@@ -28,3 +28,19 @@ test.describe("Movimiento reducido", () => {
     expect(results.violations).toEqual([]);
   });
 });
+
+test.describe("Landscape corto", () => {
+  test.use({ viewport: { width: 844, height: 390 } });
+
+  test("usa el layout apilado para no recortar la portada", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#hero")).toHaveAttribute("data-motion", "static");
+    await expect(page.locator("#act-seq-a")).toHaveAttribute(
+      "data-motion",
+      "static",
+    );
+    await expect(
+      page.locator("#act-seq-a .sequence-stage-list"),
+    ).toBeVisible();
+  });
+});

@@ -4531,6 +4531,12 @@ main {
   }
 }
 
+@media (min-width: 720px) and (max-width: 860px) {
+  .js .sequence-act:is([data-motion="loading"], [data-motion="motion"]) .sequence-bg {
+    aspect-ratio: 4 / 3;
+  }
+}
+
 @media (max-width: 420px) {
   .hero-title {
     font-size: clamp(2.35rem, 11.4vw, 3.4rem);

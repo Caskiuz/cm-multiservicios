@@ -2,6 +2,7 @@ export type MotionFallbackReason =
   | "reduced-motion"
   | "save-data"
   | "slow-connection"
+  | "short-landscape"
   | "no-imagebitmap";
 
 type NetworkInformationLike = {
@@ -20,6 +21,11 @@ export function shouldUseStaticFallback(): MotionFallbackReason | null {
   if (connection?.saveData) return "save-data";
   if (connection?.effectiveType && ["slow-2g", "2g"].includes(connection.effectiveType)) {
     return "slow-connection";
+  }
+  // The pinned scenes need a full column of vertical room. On short landscape
+  // viewports (phones, split screens) the stacked reading layout is more usable.
+  if (window.innerWidth > window.innerHeight && window.innerHeight < 560) {
+    return "short-landscape";
   }
   if (typeof createImageBitmap !== "function") return "no-imagebitmap";
   return null;

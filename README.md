@@ -149,12 +149,15 @@ Notas:
   fines comerciales conviene revisar los términos del plan o usar Vercel Pro.
 - El formulario necesita las tres variables de Resend en Production. Sin ellas la
   web se puede ver, pero no se consideraría terminada.
+- Si `vercel git connect` responde «You need to add a Login Connection to your
+  GitHub account», añade GitHub en
+  https://vercel.com/account/login-connections y repite el comando.
 
 ## Accesibilidad y movimiento
 
-- `prefers-reduced-motion`, `saveData` y conexiones 2G usan la versión estática:
-  sin pinning, sin Lenis y sin frames animados. Las secuencias muestran su póster y
-  la lista completa de fases.
+- `prefers-reduced-motion`, `saveData`, conexiones 2G y ventanas landscape de menos
+  de 560 px de alto usan la versión estática: sin pinning, sin Lenis y sin frames
+  animados. Las secuencias muestran su póster y la lista completa de fases.
 - Sin JavaScript el contenido principal, la galería y las fases siguen en el HTML.
 - El menú móvil, la galería y el lightbox usan `<dialog>` nativo con gestión de foco.
 - Las pruebas `tests/e2e` cubren navegación, scroll, menú, galería, formulario en

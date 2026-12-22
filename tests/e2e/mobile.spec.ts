@@ -14,6 +14,7 @@ test.describe("Móvil", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveJSProperty("open", false);
     await expect(page.locator("html")).not.toHaveClass(/scroll-locked/);
+    await expect(page.getByRole("button", { name: "Abrir menú" })).toBeFocused();
   });
 
   test("los enlaces del menú navegan y cierran el panel", async ({ page }) => {
