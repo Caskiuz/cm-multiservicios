@@ -16,8 +16,10 @@ import {
   whatsappHref,
 } from "@/content/site";
 import { services } from "@/content/services";
+import { isQuoteDeliveryConfigured } from "@/lib/quote-delivery";
 
 export function SiteFooter() {
+  const quoteReady = isQuoteDeliveryConfigured();
   const tel = phoneHref();
   const wa = whatsappHref("Hola, me gustaría pedir una cotización.");
   const mail = emailHref();
@@ -97,7 +99,11 @@ export function SiteFooter() {
             )}
             {!wa && !tel && !mail && (
               <li>
-                <span>Escríbenos desde el formulario de contacto.</span>
+                <span>
+                  {quoteReady
+                    ? "Escríbenos desde el formulario de contacto."
+                    : "Canales de contacto en preparación."}
+                </span>
               </li>
             )}
           </ul>

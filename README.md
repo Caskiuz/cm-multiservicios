@@ -85,6 +85,11 @@ Copia `.env.example` a `.env.local` y rellena lo que corresponda.
 Si falta la configuración de Resend, `POST /api/cotizacion` responde `503` con un
 mensaje explícito. La interfaz nunca simula un envío correcto.
 
+Mientras falte cualquiera de las tres variables de Resend, la build se comporta
+como demostración: `/contacto` muestra un aviso visible, el envío devuelve `503`
+y la metadata marca el sitio como `noindex`. Al definir las variables y volver a
+desplegar se activan el envío real y la indexación.
+
 ### Flujo de cotización
 
 `POST /api/cotizacion` valida nombre, servicio, mensaje, consentimiento y al menos

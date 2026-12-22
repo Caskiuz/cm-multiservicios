@@ -5,6 +5,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { site, SITE_URL } from "@/content/site";
+import { isQuoteDeliveryConfigured } from "@/lib/quote-delivery";
+
+const quoteDeliveryReady = isQuoteDeliveryConfigured();
 
 const archivoBlack = localFont({
   src: "./fonts/archivo-black-latin-400-normal.woff2",
@@ -70,7 +73,7 @@ export const metadata: Metadata = {
     images: ["/og.jpg"],
   },
   robots: {
-    index: true,
+    index: quoteDeliveryReady,
     follow: true,
   },
 };

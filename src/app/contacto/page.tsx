@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowDown,
   Clock,
+  Info,
   Mail,
   MapPin,
   MessageCircle,
@@ -18,6 +19,7 @@ import {
   phoneHref,
   whatsappHref,
 } from "@/content/site";
+import { isQuoteDeliveryConfigured } from "@/lib/quote-delivery";
 import {
   breadcrumbJsonLd,
   organizationJsonLd,
@@ -32,6 +34,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ContactPage() {
+  const quoteReady = isQuoteDeliveryConfigured();
   const wa = whatsappHref("Hola, me gustaría pedir una cotización para mi proyecto.");
   const tel = phoneHref();
   const mail = emailHref();
@@ -48,7 +51,9 @@ export default function ContactPage() {
           </>
         }
         lead={
-          hasConfiguredContact
+          !quoteReady
+            ? "Esta es una versión de demostración del sitio. El formulario y los canales de contacto están en preparación."
+            : hasConfiguredContact
             ? "Rellena el formulario con lo que necesitas. Si lo prefieres, también puedes escribirnos directamente por WhatsApp, teléfono o correo."
             : "Rellena el formulario con lo que necesitas y te responderemos por el medio que nos indiques."
         }
@@ -73,6 +78,13 @@ export default function ContactPage() {
               Cuéntanos el tipo de trabajo, la zona y lo que tienes en mente.
               Con eso podemos orientarte desde el primer mensaje.
             </p>
+            {!quoteReady && (
+              <p className="contact-demo-note">
+                <Info size={16} aria-hidden="true" />
+                El formulario todavía no envía solicitudes. Estamos
+                configurando el correo de recepción.
+              </p>
+            )}
 
             <ul className="contact-channels">
               <li>

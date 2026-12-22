@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { Resend } from "resend";
 import { z } from "zod";
 import { services } from "@/content/services";
+import { isQuoteDeliveryConfigured } from "@/lib/quote-delivery";
 
 export const runtime = "nodejs";
 
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.QUOTE_TO_EMAIL;
   const from = process.env.QUOTE_FROM_EMAIL;
-  if (!apiKey || !to || !from) {
+  if (!isQuoteDeliveryConfigured() || !apiKey || !to || !from) {
     return reply(
       {
         ok: false,

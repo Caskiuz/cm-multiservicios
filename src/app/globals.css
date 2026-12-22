@@ -3199,6 +3199,25 @@ main {
   list-style: none;
 }
 
+.contact-demo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 12px 13px;
+  border: 1px solid rgba(17, 19, 21, 0.2);
+  background: var(--paper-strong);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.contact-demo-note svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--orange-ink);
+}
+
 .contact-channels li {
   background: var(--paper);
 }
